@@ -1,0 +1,4 @@
+Lean 4.33.1; Formal Conjectures 1cb942dd555764d5e0f3e6c52f8fe9410107b3c8
+All seven source modules compiled locally in dependency order.
+'WOWII180.leafUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WOWII180.refutes_original_statement' depends on axioms: [propext, Classical.choice, Quot.sound]

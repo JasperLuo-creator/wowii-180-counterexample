@@ -1,6 +1,6 @@
 # Graffiti.pc 第 180 号猜想的反例
 
-[中文完整证明](Graffiti180-CN.pdf) · [英文证明](PROOF.md) · [81 点图边表](data/g81.edges) · [复验日志](VERIFICATION.txt) · [资料与范围](SOURCES.md)
+[中文完整证明](Graffiti180-CN.pdf) · [英文证明](PROOF.md) · [81 点图边表](data/g81.edges) · [原题定义下的 Lean 验证](formal-conjectures/README.md) · [复验日志](VERIFICATION.txt) · [资料与范围](SOURCES.md)
 
 第 180 号猜想要求每张至少有两个顶点的有限简单连通图满足 $L_s+b\ge 1+\alpha+M$。这里 $L_s$ 是生成树的最大叶数，$b$ 是最大诱导二分子图的顶点数，$\alpha$ 是独立数，$M$ 是从同一起点出发能得到的最大偶距离顶点数。距离零算作偶数。
 
@@ -20,6 +20,6 @@ python verify.py --full --lean
 
 前两条仅使用 Python 3.10 以上版本的标准库。最后一条另需 Lean 4.36.0。原始边表每行两个编号，表示一条无向边。顶点从 0 开始编号。[对应表](data/g81.csv) 给出每个点的名字、层数、所属集合和可行见证。
 
-对首个反例，Lean 直接核对同一张图的三份编码，验证独立数和最大偶距离点数、二分子图上界，以及用于限制最大叶数的树约束。最终定理否定这张图上的一个放宽命题。由原题到该命题的数学推导见 [Lean 说明](lean/README.md)。尚未在 Google DeepMind 原始 mathlib 定义下完成逐行翻译。整个无限图族的结论使用书面证明。
+对首个反例，Lean 直接核对同一张图的三份编码，验证独立数和最大偶距离点数、二分子图上界，以及用于限制最大叶数的树约束。最终定理否定这张图上的一个放宽命题。由原题到该命题的数学推导见 [Lean 说明](lean/README.md)。新版 [mathlib 验证](formal-conjectures/README.md)直接使用 DeepMind 原题的定义，证明反例图连通，原不等式左边至多 112、右边至少 113。无限图族的结论见书面证明。
 
-这份预稿由 AI 辅助完成，尚未经外部同行评议。没有断言 81 点是最小反例，也未主张首发优先权。
+作者：Jasper Luo。研究及软件由 AI 辅助完成。

@@ -49,4 +49,4 @@ Consequently $81-\sum s_i=L_s$, and the number of nonzero colours is $b$. Using 
 
 ## Scope
 
-The finite encoding is standalone. The elementary translation from an ordinary spanning tree and induced bipartite subgraph to the variables is given above in mathematical prose. There is no Lean theorem translating the Google DeepMind mathlib definitions to this encoding. The proof for arbitrary $k$ is in [PROOF.md](../PROOF.md). The software verifies the finite witness without claiming a complete mathlib formalization of the manuscript.
+The finite encoding is standalone. The elementary translation from an ordinary spanning tree and induced bipartite subgraph to the variables is given above in mathematical prose. The separate [mathlib verification](../formal-conjectures/README.md) bridges this encoding to the definitions used in the Google DeepMind statement. The proof for arbitrary $k$ is in [PROOF.md](../PROOF.md). The two Lean verifications concern the 81-vertex instance; the proof of the infinite family is in the manuscript.

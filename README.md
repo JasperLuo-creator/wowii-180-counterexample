@@ -1,8 +1,8 @@
 # A counterexample to Graffiti.pc conjecture 180
 
-**Research preprint · 14 December 2026 · independent review welcome**
+**Jasper Luo · 14 December 2026**
 
-[Full proof](PROOF.md) · [中文论文](Graffiti180-CN.pdf) · [中文说明](README.zh-CN.md) · [81-vertex graph](data/g81.edges) · [Lean certificate](lean/README.md) · [Sources and scope](SOURCES.md)
+[Full proof](PROOF.md) · [中文论文](Graffiti180-CN.pdf) · [中文说明](README.zh-CN.md) · [81-vertex graph](data/g81.edges) · [Lean verification of the original statement](formal-conjectures/README.md) · [Standalone certificate](lean/README.md) · [Sources and scope](SOURCES.md)
 
 Written on the Wall II, conjecture 180, asks whether every finite connected simple graph on at least two vertices satisfies
 
@@ -25,6 +25,10 @@ The [paper](PROOF.md) proves a stronger result. For every positive integer $k$ a
 
 The last two inputs preserve an earlier, denser variant. Each path vertex there also has a separate two-edge connection to each of the two $t,o$ vertices of the other pair on its own path. The proof of the theorem uses the first construction only.
 
+## Lean verification against the original statement
+
+The [mathlib verification](formal-conjectures/README.md) uses the definitions in Google DeepMind’s Formal Conjectures project. Lean proves the 81-vertex graph is connected, the left side is at most 112, and the right side is at least 113. The final theorem is [`WOWII180.refutes_original_statement`](formal-conjectures/local180/TreeBridge180.lean). The unbounded family is proved in the manuscript.
+
 ## Reproduce
 
 Use Python 3.10 or newer. Graph verification uses only the standard library. Run from the project root.
@@ -44,4 +48,4 @@ The last command also requires Lean 4.36.0, pinned in [lean/lean-toolchain](lean
 * [verify.py](verify.py) checks the raw optima, constructs spanning trees attaining the leaf bounds, compares independently rebuilt graphs, tests larger instances and optionally compiles all Lean files. Additional large cases test witnesses only.
 * [Counterexample.lean](lean/Counterexample.lean) proves that a finite relaxation of the conjectured comparison fails on the explicit graph. The [certificate explanation](lean/README.md) gives the mathematical implication from the original question and states the limits of formalization.
 
-The manuscript and software are AI-assisted. The claim concerns the original inequality. Earlier work on a prescribed maximum colour class is distinct. No claim of minimal order, priority, peer review or official catalogue acceptance is made.
+The manuscript and software are AI-assisted. The claim concerns the original inequality. Earlier work on a prescribed maximum colour class is distinct.
